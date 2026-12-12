@@ -21,3 +21,6 @@ if [ "$usage" -ge "${1:-80}" ]; then
 else
   echo "Disk usage OK (${usage}%)"
 fi
+
+echo "== Top memory processes =="
+ps -eo pid,comm,%mem --sort=-%mem | head -n 6
