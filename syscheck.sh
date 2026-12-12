@@ -7,7 +7,7 @@ echo "== Uptime =="
 uptime -p
 
 usage=$(df --output=pcent / | tail -1 | tr -dc '0-9')
-if [ "$usage" -ge 80 ]; then
+if [ "$usage" -ge "${1:-80}" ]; then
   echo "WARNING: disk is ${usage}% full"
 else
   echo "Disk usage OK (${usage}%)"
