@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+
+if [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
+  echo "Usage: bash syscheck.sh [limit]   (disk warning %, default 80)"
+  exit 0
+fi
+if ! [[ "${1:-80}" =~ ^[0-9]+$ ]]; then
+  echo "Error: limit must be a number" >&2
+  exit 1
+fi
 echo "== Disk =="
 df -h /
 echo "== Memory =="
