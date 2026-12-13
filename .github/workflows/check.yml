@@ -1,8 +1,47 @@
 name: check
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+
 jobs:
-  shellcheck:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: shellcheck syscheck.sh
+      - run: bash syscheck.sh
+      - run: bash syscheck.sh --help
+      - name: Bad input must fail
+        run: if bash syscheck.sh abc; then exit 1; fi
+
+  preprod:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: pre-production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syscheck
+          path: syscheck.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: syscheck
+          path: trial
+      - run: bash trial/syscheck.sh 90
+
+  prod:
+    needs: preprod
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: syscheck
+      - run: gh release create "v0.5.${{ github.run_number }}" syscheck.sh --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
