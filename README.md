@@ -25,3 +25,10 @@ To set your own warning limit (default 80):
 flowchart LR
   A[test] --> B[pre-prod] --> C{approval} --> D[prod release]
 ```
+
+## Quick install
+
+```bash
+curl -fsSLO https://github.com/rushyendrab/syscheck/releases/latest/download/syscheck.sh
+bash syscheck.sh
+```
