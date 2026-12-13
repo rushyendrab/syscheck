@@ -24,3 +24,6 @@ fi
 
 echo "== Top memory processes =="
 ps -eo pid,comm,%mem --sort=-%mem | head -n 6
+
+echo "== CPU load (1, 5, 15 min) =="
+cut -d ' ' -f 1-3 /proc/loadavg
